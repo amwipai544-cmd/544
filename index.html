@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理控制台 · 乾元文境</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-brand">乾元文境</div>
+      <nav class="side-nav" id="side-nav">
+        <button type="button" data-view="llm" class="nav-item active">大模型管理</button>
+        <button type="button" data-view="apps" class="nav-item">应用管理</button>
+        <button type="button" data-view="content" class="nav-item">内容管理</button>
+        <button type="button" data-view="consults" class="nav-item">咨询订单</button>
+        <button type="button" data-view="logs" class="nav-item">AI 调用日志</button>
+      </nav>
+      <button type="button" class="logout" id="btn-logout">退出登录</button>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="菜单">☰</button>
+        <h1 id="view-title">大模型管理</h1>
+        <div class="topbar-actions">
+          <a href="/index.html" class="topbar-link-home">返回主页</a>
+          <span class="user" id="user-label"></span>
+        </div>
+      </header>
+      <div class="content" id="view-root"></div>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

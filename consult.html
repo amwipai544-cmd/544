@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="在线留言预约，支持电话拨打与微信客服入口。" />
+  <title>在线咨询 · 乾元文境</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="consult">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">乾</span><span>乾元文境</span></a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-main" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="culture.html">国学文化</a>
+        <a href="fengshui.html">风水知识</a>
+        <a href="fengshui.html#home-layout">家居布局</a>
+        <a href="about.html">名师简介</a>
+        <a href="cases.html">案例展示</a>
+        <a href="consult.html" class="is-active">在线咨询</a>
+        <a href="consult.html#contact">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>在线咨询</h1>
+    <p>留下需求，系统将结合大模型生成专业解读（可在后台配置模型与密钥）</p>
+  </section>
+
+  <main class="section section--alt" style="padding-top:40px;">
+    <div id="consult-ai-overlay" class="consult-ai-overlay" hidden aria-busy="false">
+      <div class="consult-ai-spinner" aria-hidden="true"></div>
+      <p>正在生成专业解读，请稍候…</p>
+    </div>
+    <div class="form-wrap js-reveal">
+      <header class="section-head" style="margin-bottom:28px;">
+        <h2 class="section-title" style="font-size:1.75rem;">预约表单</h2>
+        <div class="divider-ornament"><span>印章</span></div>
+      </header>
+      <form id="consult-form" data-ai="1" novalidate>
+        <div class="form-group">
+          <label for="name">姓名 <span style="color:var(--cinnabar);">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="请输入称呼" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">电话 <span style="color:var(--cinnabar);">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="便于回访的手机号" required />
+        </div>
+        <div class="form-group">
+          <label for="type">咨询类型</label>
+          <select id="type" name="type">
+            <option value="">请选择</option>
+            <option value="culture">国学文化 / 讲座</option>
+            <option value="home">家居布局</option>
+            <option value="floorplan">户型分析</option>
+            <option value="fortune">流年运势 / 节律规划</option>
+            <option value="naming">起名 / 字号文化</option>
+            <option value="office">办公空间</option>
+            <option value="enterprise">企业顾问</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msg">留言</label>
+          <textarea id="msg" name="message" placeholder="可简述城市、面积、主要诉求（不涉及迷信承诺）"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">提交预约</button>
+          <a class="btn btn-gold" href="tel:4000000000">一键拨打</a>
+          <a id="wechat" class="btn btn-outline" href="#wechat" data-wechat-placeholder="true" style="border-color:var(--cinnabar);color:var(--cinnabar);">微信客服</a>
+        </div>
+        <p class="form-note">提交后将调用后台配置的 AI 大模型生成解读，并已记录至管理后台。我们不会向第三方出售您的联系方式。</p>
+        <div class="form-success" role="status">已收到您的信息，我们会尽快与您联系。感谢您的信任。</div>
+      </form>
+      <div id="consult-ai-result" class="consult-ai-result" hidden>
+        <h3>智能解读</h3>
+        <div id="consult-ai-result-inner" class="ai-body"></div>
+      </div>
+    </div>
+
+    <div id="contact" class="section" style="padding-top:64px;padding-bottom:40px;">
+      <header class="section-head js-reveal">
+        <h2 class="section-title" style="font-size:1.85rem;">联系我们</h2>
+        <div class="divider-ornament"><span>回纹</span></div>
+      </header>
+      <div class="two-col" style="max-width:800px;margin:0 auto;">
+        <div class="info-card js-reveal">
+          <h3>到访与邮寄</h3>
+          <p style="color:var(--text-muted);margin:0;">地址：示例市文化区乾元路 88 号文境中心 6F（部署时替换）</p>
+        </div>
+        <div class="info-card js-reveal">
+          <h3>商务邮箱</h3>
+          <p style="color:var(--text-muted);margin:0;"><a href="mailto:hello@example.com">hello@example.com</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">乾元文境</div>
+        <p style="color:rgba(247,243,235,0.5);font-size:0.9rem;">隐私声明：我们仅将您提交的信息用于回访与预约沟通。</p>
+      </div>
+      <div class="footer-col">
+        <h4>返回</h4>
+        <p><a href="index.html">返回首页</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>名师</h4>
+        <p><a href="about.html">名师简介</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 乾元文境. 保留所有权利</div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/site-widgets.js"></script>
+  <script src="js/cms-loader.js"></script>
+  <script src="js/consult-ai.js"></script>
+</body>
+</html>

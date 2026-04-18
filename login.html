@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台登录 · 乾元文境</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-brand">乾元文境</div>
+    <p class="login-sub">管理后台 · 请登录</p>
+    <form id="login-form" class="login-form" novalidate>
+      <label class="field">
+        <span>账号</span>
+        <input type="text" name="username" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input type="password" name="password" autocomplete="current-password" required />
+      </label>
+      <p id="login-error" class="error-text" hidden></p>
+      <button type="submit" class="btn primary full">进入后台</button>
+    </form>
+    <p class="hint">首次启动默认账号为 <strong>admin</strong> / <strong>admin123456</strong>（见 <code>server/db.js</code> 种子逻辑）。生产环境请修改密码并配置 <code>SESSION_SECRET</code>。</p>
+    <p class="login-back"><a href="/index.html">← 返回网站首页</a></p>
+  </div>
+  <script>
+    (function () {
+      var form = document.getElementById("login-form");
+      var err = document.getElementById("login-error");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        err.hidden = true;
+        var fd = new FormData(form);
+        var body = {
+          username: (fd.get("username") || "").trim(),
+          password: (fd.get("password") || "").trim()
+        };
+        fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(body)
+        })
+          .then(function (r) {
+            return r.json().then(function (j) {
+              return { ok: r.ok, j: j };
+            });
+          })
+          .then(function (x) {
+            if (x.ok && x.j.ok) {
+              location.href = "/admin/index.html";
+            } else {
+              err.textContent = (x.j && x.j.error) || "登录失败";
+              err.hidden = false;
+            }
+          })
+          .catch(function () {
+            err.textContent = "网络错误，请确认已启动服务 (npm start)";
+            err.hidden = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

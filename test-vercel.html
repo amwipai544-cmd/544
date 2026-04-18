@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vercel部署测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>国学风水网站 - Vercel部署测试</h1>
+    <p class="success">✅ 静态页面部署成功</p>
+    <p>如果看到此页面，说明Vercel已正确部署静态文件。</p>
+    
+    <h2>功能测试：</h2>
+    <ul>
+        <li><a href="/api/health">API健康检查</a></li>
+        <li><a href="/admin">管理后台</a></li>
+        <li><a href="/about.html">关于页面</a></li>
+    </ul>
+    
+    <h2>部署信息：</h2>
+    <pre id="info">加载中...</pre>
+    
+    <script>
+        // 测试API连接
+        fetch('/api/health')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('info').textContent = 
+                    JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                document.getElementById('info').textContent = 
+                    'API连接失败: ' + error.message + '\n\n这可能是因为：\n1. 后端尚未部署\n2. 需要等待构建完成\n3. 检查Vercel日志';
+            });
+    </script>
+</body>
+</html>
